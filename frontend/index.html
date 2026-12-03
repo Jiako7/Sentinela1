@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinela - Acesso</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+  --forest: #203E36;
+  --forest-dark: #192F29;
+  --forest-light: #31574B;
+  --sage: #829B88;
+  --sage-soft: #E6EDE5;
+  --cream: #F4F5F0;
+  --white: #FFFFFF;
+  --text: #263B33;
+  --muted: #87928A;
+  --border: #E2E7E0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  background: var(--cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+}
+
+/* IDENTIDADE INSTITUCIONAL */
+
+.brand-panel {
+  min-height: 100vh;
+  background: var(--forest);
+  color: var(--white);
+  padding: 55px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-panel::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 50%;
+  right: -270px;
+  top: 16%;
+}
+
+.brand-panel::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 50%;
+  right: -190px;
+  top: 25%;
+}
+
+.brand-top,
+.brand-content,
+.brand-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.brand-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-symbol {
+  width: 46px;
+  height: 46px;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-symbol svg {
+  width: 26px;
+  height: 26px;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: 2.4px;
+}
+
+.brand-subname {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #B6C9BD;
+  margin-top: 4px;
+}
+
+.brand-content {
+  max-width: 510px;
+  margin: 50px 0;
+}
+
+.brand-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #B9CBBE;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+
+.brand-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: #A7BBAA;
+}
+
+.brand-content h1 {
+  font-size: clamp(36px, 4.5vw, 59px);
+  line-height: 1.12;
+  font-weight: 550;
+  letter-spacing: -2px;
+  margin: 0 0 22px;
+}
+
+.brand-content h1 span {
+  color: #B7C9B7;
+  font-weight: 350;
+}
+
+.brand-description {
+  max-width: 370px;
+  color: #C0CEC4;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.brand-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,.15);
+  margin: 38px 0 27px;
+}
+
+.brand-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.feature-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feature-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.feature-text strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+
+.feature-text span {
+  font-size: 11px;
+  color: #B6C9BD;
+}
+
+.brand-footer {
+  color: #A7BCAF;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+/* ÁREA DE LOGIN */
+
+.login-panel {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 55px 9%;
+  background: var(--cream);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.mobile-brand {
+  display: none;
+}
+
+.login-header {
+  margin-bottom: 38px;
+}
+
+.login-eyebrow {
+  color: #778D7C;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.login-header h2 {
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -1.2px;
+  color: var(--forest);
+  margin: 0 0 11px;
+}
+
+.login-header p {
+  color: #87928A;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* FORMULÁRIO */
+
+.form-group {
+  margin-bottom: 23px;
+}
+
+.form-group label {
+  display: block;
+  color: #46584D;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .7px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.form-group input {
+  width: 100%;
+  height: 53px;
+  padding: 0 16px;
+  background: #FFFFFF;
+  border: 1px solid #DCE3DA;
+  border-radius: 8px;
+  color: #293D33;
+  font-size: 14px;
+  outline: none;
+  transition: border .2s, box-shadow .2s, background .2s;
+}
+
+.form-group input::placeholder {
+  color: #A8B0A9;
+}
+
+.form-group input:hover {
+  border-color: #A9BAAA;
+}
+
+.form-group input:focus {
+  background: #FFFFFF;
+  border-color: var(--forest-light);
+  box-shadow: 0 0 0 3px rgba(49,87,75,.09);
+}
+
+.btn-submit {
+  width: 100%;
+  height: 54px;
+  margin-top: 9px;
+  background: var(--forest);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.btn-submit:hover {
+  background: var(--forest-light);
+  transform: translateY(-1px);
+}
+
+.btn-submit:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+
+/* ERROS */
+
+.error-msg {
+  display: none;
+  padding: 13px 15px;
+  margin-bottom: 20px;
+  background: #F9E9E6;
+  border: 1px solid #EBC9C2;
+  color: #9B463D;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ACESSOS COMPLEMENTARES */
+
+.quick-links {
+  margin-top: 34px;
+  padding-top: 25px;
+  border-top: 1px solid #DDE3DB;
+}
+
+.quick-links span {
+  display: block;
+  color: #87928A;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.quick-links a {
+  display: inline-block;
+  color: #486A59;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 650;
+  margin-right: 20px;
+  transition: color .2s;
+}
+
+.quick-links a:hover {
+  color: var(--forest);
+  text-decoration: underline;
+}
+
+/* RODAPÉ DO LOGIN */
+
+.login-footer {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 65px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #A0A99F;
+  font-size: 10px;
+}
+
+.login-footer span:last-child {
+  letter-spacing: .5px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+  body {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .brand-panel {
+    padding: 40px 8%;
+  }
+
+  .login-panel {
+    padding: 40px 7%;
+  }
+
+  .brand-content h1 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 650px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .brand-panel {
+    display: none;
+  }
+
+  .login-panel {
+    min-height: 100vh;
+    padding: 35px 25px;
+  }
+
+  .login-container {
+    max-width: 440px;
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 65px;
+  }
+
+  .mobile-brand .brand-name {
+    color: var(--forest);
+  }
+
+  .mobile-brand .brand-subname {
+    color: #829184;
+  }
+
+  .mobile-brand .brand-symbol {
+    background: var(--forest);
+    border: none;
+  }
+
+  .login-header h2 {
+    font-size: 31px;
+  }
+
+  .login-footer {
+    margin-top: 45px;
+  }
+}
+
+@media (max-width: 380px) {
+  .login-panel {
+    padding: 25px 20px;
+  }
+
+  .mobile-brand {
+    margin-bottom: 45px;
+  }
+
+  .login-header h2 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- IDENTIDADE DO SENTINELA -->
+
+<section class="brand-panel">
+
+  <div class="brand-top">
+    <div class="brand-symbol">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 3L27 7V15C27 22 22 27 16 30C10 27 5 22 5 15V7L16 3Z"
+          stroke="#DCE8DC" stroke-width="1.7"/>
+        <path d="M16 10V21M10.5 15.5H21.5"
+          stroke="#DCE8DC" stroke-width="2.5"
+          stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div>
+      <div class="brand-name">SENTINELA</div>
+      <div class="brand-subname">GESTÃO HOSPITALAR</div>
+    </div>
+  </div>
+
+  <div class="brand-content">
+
+    <div class="brand-eyebrow">
+      Plataforma de gestão integrada
+    </div>
+
+    <h1>
+      Cuidado que<br>
+      começa com<br>
+      <span>organização.</span>
+    </h1>
+
+    <p class="brand-description">
+      Uma plataforma desenvolvida para conectar pessoas,
+      processos e informações em um ambiente hospitalar
+      mais organizado, eficiente e seguro.
+    </p>
+
+    <div class="brand-divider"></div>
+
+    <div class="brand-feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3L20 6V11.5C20 16.5 16.5 20 12 22C7.5 20 4 16.5 4 11.5V6L12 3Z"
+            stroke="#DCE8DC" stroke-width="1.5"/>
+          <path d="M8.5 12L11 14.5L15.8 9.5"
+            stroke="#DCE8DC" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="feature-text">
+        <strong>Gestão e controle em um só lugar</strong>
+        <span>Informações organizadas para cada setor.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="brand-footer">
+    SENTINELA &nbsp;•&nbsp; SISTEMA DE GESTÃO HOSPITALAR
+  </div>
+
+</section>
+
+<!-- ÁREA DE AUTENTICAÇÃO -->
+
+<main class="login-panel">
+
+  <div class="login-container">
+
+    <div class="mobile-brand">
+      <div class="brand-symbol">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 3L27 7V15C27 22 22 27 16 30C10 27 5 22 5 15V7L16 3Z"
+            stroke="#DCE8DC" stroke-width="1.7"/>
+          <path d="M16 10V21M10.5 15.5H21.5"
+            stroke="#DCE8DC" stroke-width="2.5"
+            stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">SENTINELA</div>
+        <div class="brand-subname">GESTÃO HOSPITALAR</div>
+      </div>
+    </div>
+
+    <div class="login-header">
+      <div class="login-eyebrow">ÁREA RESTRITA</div>
+      <h2>Bem-vindo.</h2>
+      <p>Entre com suas credenciais para acessar o sistema hospitalar.</p>
+    </div>
+
+    <div id="msgErro" class="error-msg"></div>
+
+    <form onsubmit="login(event)">
+
+      <div class="form-group">
+        <label for="usuario">Usuário / Login</label>
+        <input
+          id="usuario"
+          placeholder="Digite seu usuário"
+          required
+          autofocus
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha de acesso</label>
+        <input
+          id="senha"
+          type="password"
+          placeholder="Digite sua senha"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn-submit" id="btnEntrar">
+        ACESSAR SISTEMA →
+      </button>
+
+    </form>
+
+    <div class="quick-links">
+      <span>Acessos complementares</span>
+
+      <a href="admin.html">Painel administrativo</a>
+      <a href="tv.html" target="_blank">Painel TV</a>
+    </div>
+
+  </div>
+
+  <div class="login-footer">
+    <span>© SENTINELA</span>
+    <span>GESTÃO • CUIDADO • ORGANIZAÇÃO</span>
+  </div>
+
+</main>
+
+<script>
+function login(e) {
+  if (e) e.preventDefault();
+  const erroDiv = document.getElementById("msgErro");
+  const btn = document.getElementById("btnEntrar");
+  erroDiv.style.display = "none";
+  btn.disabled = true;
+  btn.innerText = "Verificando...";
+
+  fetch("/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      usuario: document.getElementById("usuario").value.trim(),
+      senha: document.getElementById("senha").value
+    })
+  })
+  .then(async r => {
+    const data = await r.json();
+    if (!r.ok || data.erro) {
+      throw new Error(data.erro || "Credenciais inválidas");
+    }
+    return data;
+  })
+  .then(data => {
+    // Salva sessão local para identificação
+    localStorage.setItem("hospital_user", JSON.stringify(data));
+
+    const rotas = {
+      admin: "admin.html",
+      atendimento: "atendimento.html",
+      triagem: "triagem.html",
+      medico: "medico.html",
+      medicacoes: "medicacoes.html",
+      almoxarifado: "almoxarifado.html",
+      tv: "tv.html"
+    };
+
+    if (rotas[data.tipo]) {
+      location.href = rotas[data.tipo];
+    } else {
+      location.href = data.tipo + ".html";
+    }
+  })
+  .catch(err => {
+    erroDiv.innerText = err.message || "Usuário ou senha inválidos!";
+    erroDiv.style.display = "block";
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.innerText = "ACESSAR SISTEMA →";
+  });
+}
+
+// Atalho secreto: Ctrl + Alt + A redireciona para admin2.html
+window.addEventListener("keydown", function(e) {
+  if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
+    e.preventDefault();
+    window.location.href = "admin2.html";
+  }
+});
+</script>
+
+</body>
+</html>
